@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFQ Região 450 | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-locked">
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <section id="authScreen" class="auth-screen active">
+    <div class="auth-card card">
+      <h2>Acesso GFQ R450</h2>
+      <p>Entre com seu login para acessar o sistema.</p>
+
+      <form id="loginForm" class="auth-form auth-panel active">
+        <label>
+          Email
+          <input id="loginEmail" type="email" required placeholder="voce@email.com" />
+        </label>
+        <label>
+          Senha
+          <input id="loginPassword" type="password" required />
+        </label>
+        <button type="submit">Entrar</button>
+      </form>
+
+      <p id="authMessage" class="auth-message"></p>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar card" aria-label="Navegacao principal">
+      <div class="sidebar-brand">
+        <strong>Painel Central</strong>
+      </div>
+
+      <nav class="main-tabs sidebar-nav" aria-label="Abas principais">
+        <button class="tab-btn active" data-tab="dashboard" type="button">Dashboard</button>
+        <button class="tab-btn" data-tab="aniversarios" type="button">Aniversarios</button>
+        <button class="tab-btn" data-tab="usuarios" type="button">Usuarios</button>
+        <button class="tab-btn" data-tab="igrejas" type="button">Igrejas</button>
+        <button class="tab-btn" data-tab="gestao" type="button">Gestao</button>
+        <button class="tab-btn" data-tab="agenda" type="button">Agenda</button>
+        <button class="tab-btn" data-tab="financeiro" type="button">Financeiro</button>
+        <button class="tab-btn" data-tab="relatorios" type="button">Relatorios</button>
+        <button class="tab-btn" data-tab="administrativo" type="button">Administrativo</button>
+      </nav>
+    </aside>
+
+    <section class="content-area">
+
+  <header class="topbar">
+    <div>
+      <h1>Dashboard Regional</h1>
+      <p class="subtitle">Visao geral das igrejas, liderancas e atividades da regiao</p>
+    </div>
+  </header>
+
+  <section class="access-strip">
+    <div class="access-box card">
+      <strong>Controle de acesso</strong>
+      <p id="currentUserInfo">Nao autenticado</p>
+      <button id="logoutButton" type="button">Sair</button>
+    </div>
+
+    <div id="churchContextBox" class="access-box card" hidden>
+      <strong>Acesso por igreja (Coordenador Regional)</strong>
+      <p id="churchContextInfo">Visualizando: Todas as igrejas</p>
+      <div class="context-controls">
+        <select id="churchContextSelect">
+          <option value="">Todas as igrejas</option>
+        </select>
+        <button id="churchContextApplyBtn" type="button">Acessar</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section id="tab-dashboard" class="tab-panel active" aria-label="Modulo dashboard">
+      <section class="kpis" aria-label="Indicadores principais">
+        <article class="card kpi">
+          <p>Total de Igrejas</p>
+          <strong id="totalIgrejas">0</strong>
+        </article>
+        <article class="card kpi">
+          <p>Membros Ativos</p>
+          <strong id="totalMembros">0</strong>
+        </article>
+        <article class="card kpi">
+          <p>Lideres Locais</p>
+          <strong id="totalLideres">0</strong>
+        </article>
+        <article class="card kpi alert-kpi">
+          <p>Alertas Abertos</p>
+          <strong id="totalAlertas">0</strong>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="card panel panel-wide">
+          <div class="panel-header">
+            <h2>Status das Igrejas</h2>
+            <small>Saude operacional por unidade local</small>
+          </div>
+          <div id="igrejasStatus" class="church-list"></div>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-header">
+            <h2>Atividades Recentes</h2>
+            <small>Movimentacoes da semana</small>
+          </div>
+          <ul id="atividadesRecentes" class="timeline"></ul>
+        </article>
+
+        <article class="card panel">
+          <div class="panel-header">
+            <h2>Alertas Importantes</h2>
+            <small>Itens para acao da lideranca</small>
+          </div>
+          <ul id="alertasImportantes" class="alerts"></ul>
+        </article>
+      </section>
+    </section>
+
+    <section id="tab-aniversarios" class="tab-panel" aria-label="Modulo aniversarios">
+      <article class="card panel birthdays-panel">
+        <div class="panel-header">
+          <h2>Aniversarios</h2>
+          <small>Idade calculada automaticamente por data de nascimento</small>
+        </div>
+        <div class="subtabs" aria-label="Subabas de aniversarios">
+          <button class="subtab-btn active" type="button" data-birthday-filter="todos">Todos</button>
+          <button class="subtab-btn" type="button" data-birthday-filter="jovens">Jovens</button>
+          <button class="subtab-btn" type="button" data-birthday-filter="lideres">Lideres</button>
+        </div>
+        <div class="birthday-kpis">
+          <div>
+            <p>Proximos 30 dias</p>
+            <strong id="birthdayUpcomingCount">0</strong>
+          </div>
+          <div>
+            <p>Aniversariantes hoje</p>
+            <strong id="birthdayTodayCount">0</strong>
+          </div>
+        </div>
+        <ul id="birthdayList" class="birthday-list"></ul>
+      </article>
+    </section>
+
+    <section id="tab-usuarios" class="tab-panel" aria-label="Modulo usuarios">
+      <article class="card panel users-panel">
+        <div class="panel-header">
+          <h2>Gestao de Usuarios</h2>
+          <small>Cadastro, cargo e associacao por igreja</small>
+        </div>
+
+        <div class="subtabs" aria-label="Subabas de usuarios">
+          <button class="subtab-btn active" type="button" data-user-subtab="cadastro">Cadastro</button>
+          <button class="subtab-btn" type="button" data-user-subtab="todos">Lista Geral</button>
+          <button class="subtab-btn" type="button" data-user-subtab="lideres">Lideranca</button>
+          <button class="subtab-btn" type="button" data-user-subtab="membros">Jovens/Cooperadores</button>
+        </div>
+
+        <form id="userForm" class="user-form subtab-panel active">
+          <input id="userEditId" type="hidden" />
+          <label>
+            Nome completo
+            <input id="userName" name="name" type="text" required placeholder="Ex: Ana Silva" />
+          </label>
+
+          <label>
+            Data de nascimento
+            <input id="userBirthDate" name="birthDate" type="date" required />
+          </label>
+
+          <label>
+            Cargo
+            <select id="userRole" name="role" required></select>
+          </label>
+
+          <label>
+            Igreja
+            <select id="userChurch" name="church" required></select>
+          </label>
+
+          <div class="form-actions">
+            <button id="userSubmitBtn" type="submit">Cadastrar usuario</button>
+            <button id="userCancelEdit" type="button" class="ghost-btn" hidden>Cancelar edicao</button>
+          </div>
+        </form>
+
+        <div id="usersListPanel" class="users-table-wrap subtab-panel">
+          <p id="usersTableTitle" class="table-title">Lista geral de usuarios</p>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cargo</th>
+                <th>Igreja</th>
+                <th>Idade</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-igrejas" class="tab-panel" aria-label="Modulo igrejas">
+      <article class="card panel users-panel">
+        <div class="panel-header">
+          <h2>Gerenciar Igrejas</h2>
+          <small>Cadastro e configuracao de igrejas da regiao</small>
+        </div>
+
+        <div class="subtabs" aria-label="Subabas de igrejas">
+          <button class="subtab-btn active" type="button" data-church-subtab="cadastro">Cadastro</button>
+          <button class="subtab-btn" type="button" data-church-subtab="lista">Lista Geral</button>
+          <button class="subtab-btn" type="button" data-church-subtab="gerenciar">Gerenciar</button>
+        </div>
+
+        <form id="churchForm" class="user-form subtab-panel active">
+          <input id="churchEditId" type="hidden" />
+          <label class="full-width">
+            Nome da Igreja
+            <input id="churchName" name="name" type="text" required placeholder="Ex: Igreja Central - Sede" />
+          </label>
+
+          <label class="full-width">
+            Cidade
+            <input id="churchCity" name="city" type="text" required placeholder="Ex: Campina Grande" />
+          </label>
+
+          <div class="form-actions">
+            <button id="churchSubmitBtn" type="submit">Cadastrar Igreja</button>
+            <button id="churchCancelEdit" type="button" class="ghost-btn" hidden>Cancelar edicao</button>
+          </div>
+        </form>
+
+        <div id="churchListPanel" class="users-table-wrap subtab-panel">
+          <p class="table-title">Igrejas Cadastradas</p>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cidade</th>
+                <th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody id="churchTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="churchManagePanel" class="users-table-wrap subtab-panel">
+          <p class="table-title">Gerenciar Igrejas - Editar, atribuir usuário e excluir</p>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Cidade</th>
+                <th>Responsável Atual</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="churchManageTableBody"></tbody>
+          </table>
+
+          <div id="churchAssignModal" class="modal" hidden>
+            <div class="modal-content">
+              <h3>Atribuir Usuário à Igreja</h3>
+              <label class="full-width">
+                Selecione um usuário:
+                <select id="churchAssignUserSelect" required>
+                  <option value="">-- Selecionar usuário --</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button id="churchAssignBtn" type="button">Atribuir</button>
+                <button id="churchAssignCancelBtn" type="button" class="ghost-btn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-gestao" class="tab-panel" aria-label="Modulo gestao">
+      <div class="subtabs-frame">
+        <div class="subtabs" aria-label="Subabas de gestao">
+          <button class="subtab-btn active" type="button" data-gestao-subtab="jovens">Jovens</button>
+          <button class="subtab-btn" type="button" data-gestao-subtab="presenca">Presenca</button>
+          <button class="subtab-btn" type="button" data-gestao-subtab="tarefas">Tarefas</button>
+        </div>
+
+        <div id="gestao-jovens" class="gestao-subtab-panel active">
+          <article class="card panel users-panel">
+            <div class="panel-header">
+              <h2>Gestao de Jovens</h2>
+              <small>Acompanhamento de membros, status e cooperacao</small>
+            </div>
+
+            <div class="subtabs" aria-label="Subabas de jovens">
+              <button class="subtab-btn active" type="button" data-youth-subtab="cadastro">Cadastro</button>
+              <button class="subtab-btn" type="button" data-youth-subtab="todos">Lista Geral</button>
+              <button class="subtab-btn" type="button" data-youth-subtab="ativos">Ativos</button>
+              <button class="subtab-btn" type="button" data-youth-subtab="cooperadores">Cooperadores</button>
+            </div>
+
+            <div class="youth-kpis">
+              <div>
+                <p>Total de Jovens</p>
+                <strong id="youthTotal">0</strong>
+              </div>
+              <div>
+                <p>Ativos</p>
+                <strong id="youthActive">0</strong>
+              </div>
+              <div>
+                <p>Cooperadores</p>
+                <strong id="youthCooperator">0</strong>
+              </div>
+              <div>
+                <p>Afastados</p>
+                <strong id="youthInactive">0</strong>
+              </div>
+            </div>
+
+            <form id="youthForm" class="user-form subtab-panel active">
+              <input id="youthEditId" type="hidden" />
+              <label>
+                Nome
+                <input id="youthName" name="name" type="text" required placeholder="Ex: Lucas Pereira" />
+              </label>
+              <label>
+                Data de nascimento
+                <input id="youthBirthDate" name="birthDate" type="date" required />
+              </label>
+              <label>
+                Status
+                <select id="youthStatus" name="status" required>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Afastado">Afastado</option>
+                  <option value="Visitante">Visitante</option>
+                </select>
+              </label>
+              <label>
+                Igreja
+                <select id="youthChurch" name="church" required></select>
+              </label>
+              <label class="checkbox-row">
+                <input id="youthCooperator" name="cooperator" type="checkbox" />
+                Cooperador
+              </label>
+              <div class="form-actions">
+                <button id="youthSubmitBtn" type="submit">Cadastrar jovem</button>
+                <button id="youthCancelEdit" type="button" class="ghost-btn" hidden>Cancelar edicao</button>
+              </div>
+            </form>
+
+            <div id="youthListPanel" class="users-table-wrap subtab-panel">
+              <p id="youthTableTitle" class="table-title">Lista geral de jovens</p>
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Status</th>
+                    <th>Cooperador</th>
+                    <th>Igreja</th>
+                    <th>Idade</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="youthTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="gestao-presenca" class="gestao-subtab-panel">
+          <article class="card panel">
+            <div class="panel-header">
+              <h2>Presenca por Igreja</h2>
+              <small>Participou, enviou representante ou justificou ausencia</small>
+            </div>
+            <form id="presenceForm" class="user-form event-form">
+              <label>
+                Evento
+                <select id="presenceEvent" name="eventId" required></select>
+              </label>
+              <label>
+                Igreja
+                <select id="presenceChurch" name="church" required></select>
+              </label>
+              <label>
+                Status de presenca
+                <select id="presenceStatus" name="status" required>
+                  <option value="Participou">Participou</option>
+                  <option value="Enviou representante">Enviou representante</option>
+                  <option value="Justificou ausencia">Justificou ausencia</option>
+                </select>
+              </label>
+              <label>
+                Observacao
+                <input id="presenceNote" name="note" type="text" placeholder="Opcional" />
+              </label>
+              <button type="submit">Registrar presenca</button>
+            </form>
+
+            <div class="event-kpis">
+              <div>
+                <p>Participou</p>
+                <strong id="presenceParticipou">0</strong>
+              </div>
+              <div>
+                <p>Representante</p>
+                <strong id="presenceRepresentante">0</strong>
+              </div>
+              <div>
+                <p>Justificou</p>
+                <strong id="presenceJustificou">0</strong>
+              </div>
+            </div>
+
+            <div class="users-table-wrap">
+              <p class="table-title">Registros de presenca</p>
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Evento</th>
+                    <th>Igreja</th>
+                    <th>Status</th>
+                    <th>Observacao</th>
+                  </tr>
+                </thead>
+                <tbody id="presenceTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div id="gestao-tarefas" class="gestao-subtab-panel">
+          <article class="card panel">
+            <div class="panel-header">
+              <h2>Tarefas (Painel do Presidente)</h2>
+              <small>Execucao operacional por prioridade, prazo e status</small>
+            </div>
+
+            <form id="taskForm" class="user-form event-form">
+              <label>
+                Titulo
+                <input id="taskTitle" type="text" required placeholder="Ex: Atualizar planilha mensal" />
+              </label>
+              <label>
+                Prazo
+                <input id="taskDueDate" type="date" required />
+              </label>
+              <label>
+                Prioridade
+                <select id="taskPriority" required>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select id="taskStatus" required>
+                  <option value="Pendente">Pendente</option>
+                  <option value="Em andamento">Em andamento</option>
+                  <option value="Concluida">Concluida</option>
+                </select>
+              </label>
+              <label>
+                Direcionamento
+                <select id="taskTargetScope" required>
+                  <option value="todas">Todas as igrejas</option>
+                  <option value="igreja">Igreja especifica</option>
+                </select>
+              </label>
+              <label>
+                Igreja alvo
+                <select id="taskTargetChurch"></select>
+              </label>
+              <label class="full-width">
+                Descricao
+                <input id="taskDescription" type="text" placeholder="Opcional" />
+              </label>
+              <button type="submit">Criar tarefa</button>
+            </form>
+
+            <div class="users-table-wrap">
+              <p class="table-title">Tarefas ativas</p>
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Titulo</th>
+                    <th>Prioridade</th>
+                    <th>Prazo</th>
+                    <th>Status</th>
+                    <th>Destino</th>
+                  </tr>
+                </thead>
+                <tbody id="tasksTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-agenda" class="tab-panel" aria-label="Modulo agenda">
+      <article class="card panel">
+        <div class="panel-header">
+          <h2>Agenda</h2>
+          <small>Criacao de eventos e visualizacao em calendario mensal</small>
+        </div>
+        <form id="eventForm" class="user-form event-form">
+          <input id="eventEditId" type="hidden" />
+          <label>
+            Titulo
+            <input id="eventTitle" name="title" type="text" required placeholder="Ex: Congresso Regional" />
+          </label>
+          <label>
+            Data do evento
+            <input id="eventDate" name="date" type="date" required />
+          </label>
+          <label>
+            Horario do evento
+            <input id="eventTime" name="time" type="time" required />
+          </label>
+          <label>
+            Tipo
+            <select id="eventScope" name="scope" required>
+              <option value="Nacional">Nacional</option>
+              <option value="Estadual">Estadual</option>
+              <option value="Regional">Regional</option>
+              <option value="Local">Local</option>
+            </select>
+          </label>
+          <label>
+            Modalidade
+            <select id="eventFormat" name="eventFormat" required>
+              <option value="Presencial">Presencial</option>
+              <option value="Online">Online</option>
+            </select>
+          </label>
+          <label id="eventChurchField">
+            Igreja responsavel
+            <select id="eventChurch" name="church" required></select>
+            <small id="eventChurchHint" class="field-help"></small>
+          </label>
+          <label id="eventVenueNameField">
+            Local do evento
+            <input id="eventVenueName" name="venueName" type="text" required placeholder="Ex: Templo Central" />
+          </label>
+          <label id="eventVenueAddressField">
+            Endereco do evento
+            <input id="eventVenueAddress" name="venueAddress" type="text" required placeholder="Ex: Rua Principal, 120 - Centro" />
+          </label>
+          <label id="eventMapLinkField">
+            Link do Google Maps
+            <input id="eventMapLink" name="mapLink" type="text" placeholder="Opcional" />
+          </label>
+          <label id="eventOnlinePlatformField" hidden>
+            Tipo de evento online
+            <select id="eventOnlinePlatform" name="onlinePlatform">
+              <option value="Google Meet">Google Meet</option>
+              <option value="Zoom">Zoom</option>
+              <option value="Microsoft Teams">Microsoft Teams</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Live">Live</option>
+            </select>
+            <small class="field-help">O link pode ser divulgado depois, se necessario.</small>
+          </label>
+          <label id="eventOnlineLinkField" hidden>
+            Link do evento online
+            <input id="eventOnlineLink" name="onlineLink" type="url" placeholder="Ex: https://meet.google.com/abc-defg-hij" />
+          </label>
+          <div class="form-actions">
+            <button id="eventSubmitBtn" type="submit">Criar evento</button>
+            <button id="eventCancelEdit" type="button" class="ghost-btn" hidden>Cancelar edicao</button>
+          </div>
+        </form>
+
+        <div class="agenda-calendar-wrap">
+          <div class="table-header-inline">
+            <p class="table-title">Calendario da agenda</p>
+            <div class="agenda-calendar-controls">
+              <button id="agendaPrevMonthBtn" class="secondary-action-btn" type="button">Mes anterior</button>
+              <strong id="agendaMonthLabel">Mes atual</strong>
+              <button id="agendaTodayBtn" class="secondary-action-btn" type="button">Hoje</button>
+              <button id="agendaNextMonthBtn" class="secondary-action-btn" type="button">Proximo mes</button>
+            </div>
+          </div>
+          <div class="agenda-calendar-head" aria-hidden="true">
+            <span>Dom</span>
+            <span>Seg</span>
+            <span>Ter</span>
+            <span>Qua</span>
+            <span>Qui</span>
+            <span>Sex</span>
+            <span>Sab</span>
+          </div>
+          <div id="agendaCalendarGrid" class="agenda-calendar-grid"></div>
+        </div>
+
+        <div class="users-table-wrap">
+          <p class="table-title">Eventos cadastrados</p>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Titulo</th>
+                <th>Tipo</th>
+                <th>Data</th>
+                <th>Horario</th>
+                <th>Local / Acesso</th>
+                <th>Responsavel</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <div id="eventDetailsModal" class="modal" hidden>
+      <div class="modal-content">
+        <div class="panel-header">
+          <h2 id="eventDetailsTitle">Detalhes do evento</h2>
+          <small id="eventDetailsMeta">Agenda</small>
+        </div>
+        <div class="finance-form-note">
+          <strong>Data e horario</strong>
+          <span id="eventDetailsDateTime">-</span>
+        </div>
+        <div class="finance-form-note">
+          <strong>Responsavel</strong>
+          <span id="eventDetailsResponsible">-</span>
+        </div>
+        <div class="finance-form-note">
+          <strong>Modalidade</strong>
+          <span id="eventDetailsFormat">-</span>
+        </div>
+        <div class="finance-form-note">
+          <strong>Local / Plataforma</strong>
+          <span id="eventDetailsVenue">-</span>
+        </div>
+        <div class="finance-form-note" id="eventDetailsAddressField">
+          <strong>Endereco</strong>
+          <span id="eventDetailsAddress">-</span>
+        </div>
+        <div class="finance-form-note" id="eventDetailsAccessField">
+          <strong id="eventDetailsAccessLabel">Mapa / Link de acesso</strong>
+          <span id="eventDetailsMapWrap"><span id="eventDetailsMapText">Nao informado</span></span>
+        </div>
+          <div class="form-actions">
+            <button id="eventDetailsEditBtn" type="button" class="modal-action-btn">Editar evento</button>
+            <button id="eventDetailsDeleteBtn" type="button" class="modal-action-btn modal-action-btn-danger">Excluir evento</button>
+            <button id="eventDetailsCloseBtn" type="button" class="ghost-btn">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="agendaDayModal" class="modal" hidden>
+      <div class="modal-content">
+        <div class="panel-header">
+          <h2 id="agendaDayModalTitle">Eventos do dia</h2>
+        </div>
+        <div id="agendaDayModalList" class="agenda-day-modal-list"></div>
+        <div class="form-actions">
+          <button id="agendaDayModalCloseBtn" type="button" class="ghost-btn">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="tab-financeiro" class="tab-panel" aria-label="Modulo financeiro">
+      <article class="card panel users-panel">
+        <div class="panel-header">
+          <h2>Financeiro</h2>
+          <small>Entradas, saidas e taxa regional</small>
+        </div>
+
+        <div class="finance-overview">
+          <div class="finance-kpis">
+            <div class="finance-kpi-card">
+              <p>Saldo atual</p>
+              <strong id="financeBalanceValue">R$ 0,00</strong>
+              <small id="financeBalanceHint">Sem movimentacoes no periodo</small>
+            </div>
+            <div class="finance-kpi-card">
+              <p>Total de entradas</p>
+              <strong id="financeIncomeValue">R$ 0,00</strong>
+              <small id="financeIncomeHint">0 lancamentos de entrada</small>
+            </div>
+            <div class="finance-kpi-card">
+              <p>Total de saidas</p>
+              <strong id="financeExpenseValue">R$ 0,00</strong>
+              <small id="financeExpenseHint">0 lancamentos de saida</small>
+            </div>
+            <div class="finance-kpi-card">
+              <p>Taxa regional atual</p>
+              <strong id="financeFeeValue">R$ 0,00</strong>
+              <small id="financeFeeHint">Nenhuma taxa definida</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="subtabs" aria-label="Subabas de financeiro">
+          <button class="subtab-btn active" type="button" data-finance-main-subtab="lancamentos">Lançamentos</button>
+          <button class="subtab-btn" type="button" data-finance-main-subtab="taxa">Taxa Regional</button>
+        </div>
+
+        <div id="finance-lancamentos" class="finance-subtab-panel subtab-panel active">
+          <div class="subtabs" aria-label="Subabas de lancamentos">
+            <button class="subtab-btn active" type="button" data-finance-lanc-subtab="cadastro">Cadastro</button>
+            <button class="subtab-btn" type="button" data-finance-lanc-subtab="historico">Histórico</button>
+          </div>
+
+          <div id="finance-lanc-cadastro" class="subtab-panel active">
+            <div class="finance-form-note">
+              <strong>Registrar movimento</strong>
+              <span>Use lancamentos regionais para caixa geral e movimentos por igreja para registros locais.</span>
+            </div>
+            <form id="financeForm" class="user-form event-form">
+              <label>
+                Tipo
+                <select id="financeType" required>
+                  <option value="Entrada">Entrada</option>
+                  <option value="Saida">Saida</option>
+                </select>
+              </label>
+              <label>
+                Categoria
+                <input id="financeCategory" type="text" required placeholder="Ex: Oferta" />
+              </label>
+              <label>
+                Valor
+                <input id="financeAmount" type="number" step="0.01" min="0.01" required />
+              </label>
+              <label>
+                Data
+                <input id="financeDate" type="date" required />
+              </label>
+              <label>
+                Escopo
+                <select id="financeScope" required>
+                  <option value="Regional">Regional</option>
+                  <option value="Igreja">Igreja</option>
+                </select>
+              </label>
+              <label>
+                Igreja
+                <select id="financeChurch"></select>
+              </label>
+              <label>
+                Referencia
+                <input id="financeReference" type="text" placeholder="Ex: 2026-04" />
+              </label>
+              <label>
+                Observacao
+                <input id="financeNote" type="text" placeholder="Opcional" />
+              </label>
+              <button type="submit" id="financeSubmitBtn">Lançar Movimento</button>
+            </form>
+          </div>
+
+          <div id="finance-lanc-historico" class="subtab-panel">
+            <div class="users-table-wrap">
+              <p class="table-title">Histórico de Lançamentos</p>
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Categoria</th>
+                    <th>Valor</th>
+                    <th>Escopo</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="financeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="finance-taxa" class="finance-subtab-panel subtab-panel">
+          <div class="subtabs" aria-label="Subabas de taxa regional">
+            <button class="subtab-btn active" type="button" data-fee-subtab="cadastro">Cadastro</button>
+            <button class="subtab-btn" type="button" data-fee-subtab="historico">Histórico</button>
+          </div>
+
+          <div id="finance-fee-cadastro" class="subtab-panel active">
+            <div class="tax-config">
+              <h3>Configuração de Taxa Regional</h3>
+              <form id="feeSettingForm" class="user-form event-form">
+                <label>
+                  Valor mensal da taxa
+                  <input id="feeMonthlyValue" type="number" step="0.01" min="0.01" required />
+                </label>
+                <button type="submit">Atualizar Taxa</button>
+              </form>
+              <p id="feeSettingMessage" class="finance-inline-note" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="tax-config">
+              <h3>Resumo da Taxa</h3>
+              <p class="finance-inline-note">Acompanhe pagamentos registrados e o volume ainda pendente.</p>
+              <div class="finance-mini-stats">
+                <div>
+                  <p>Pagamentos registrados</p>
+                  <strong id="feeRegisteredCount">0</strong>
+                </div>
+                <div>
+                  <p>Total pago</p>
+                  <strong id="feePaidTotal">R$ 0,00</strong>
+                </div>
+                <div>
+                  <p>Total pendente</p>
+                  <strong id="feePendingTotal">R$ 0,00</strong>
+                </div>
+              </div>
+            </div>
+
+            <form id="feePaymentForm" class="user-form event-form">
+              <h3>Registrar Pagamento de Taxa</h3>
+              <label>
+                Igreja
+                <select id="feeChurch" required></select>
+              </label>
+              <label>
+                Competencia
+                <input id="feeCompetence" type="text" required placeholder="AAAA-MM" />
+              </label>
+              <label>
+                Valor devido
+                <input id="feeDueAmount" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Valor pago
+                <input id="feePaidAmount" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Status
+                <select id="feeStatus" required>
+                  <option value="Pago">Pago</option>
+                  <option value="Parcial">Parcial</option>
+                  <option value="Pendente">Pendente</option>
+                </select>
+              </label>
+              <label>
+                Data do pagamento
+                <input id="feePaidDate" type="date" />
+              </label>
+              <button type="submit">Registrar Pagamento</button>
+            </form>
+          </div>
+
+          <div id="finance-fee-historico" class="subtab-panel">
+            <div class="users-table-wrap">
+              <p class="table-title">Histórico de Taxa Regional</p>
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>Igreja</th>
+                    <th>Competência</th>
+                    <th>Devido</th>
+                    <th>Pago</th>
+                    <th>Status</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="feePaymentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL PARA EDITAR LANÇAMENTO -->
+        <div id="editFinanceModal" class="modal" hidden>
+          <div class="modal-content">
+            <h3>Editar Lançamento</h3>
+            <form id="editFinanceForm" class="user-form event-form modal-form">
+              <label>
+                Tipo
+                <select id="editFinanceType" required>
+                  <option value="Entrada">Entrada</option>
+                  <option value="Saida">Saida</option>
+                </select>
+              </label>
+              <label>
+                Categoria
+                <input id="editFinanceCategory" type="text" required />
+              </label>
+              <label>
+                Valor
+                <input id="editFinanceAmount" type="number" step="0.01" min="0.01" required />
+              </label>
+              <label>
+                Data
+                <input id="editFinanceDate" type="date" required />
+              </label>
+              <label>
+                Escopo
+                <select id="editFinanceScope" required>
+                  <option value="Regional">Regional</option>
+                  <option value="Igreja">Igreja</option>
+                </select>
+              </label>
+              <label>
+                Igreja
+                <select id="editFinanceChurch"></select>
+              </label>
+              <label>
+                Referencia
+                <input id="editFinanceReference" type="text" />
+              </label>
+              <label>
+                Observacao
+                <input id="editFinanceNote" type="text" />
+              </label>
+              <div class="form-actions">
+                <button type="submit">Atualizar</button>
+                <button id="editFinanceCancelBtn" type="button" class="ghost-btn">Cancelar</button>
+                <button id="editFinanceDeleteBtn" type="button" class="danger-btn">Deletar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODAL PARA EDITAR PAGAMENTO DE TAXA REGIONAL -->
+        <div id="editFeeModal" class="modal" hidden>
+          <div class="modal-content">
+            <h3>Editar Pagamento de Taxa</h3>
+            <form id="editFeeForm" class="user-form event-form modal-form">
+              <label>
+                Igreja
+                <select id="editFeeChurch" required disabled></select>
+              </label>
+              <label>
+                Competencia
+                <input id="editFeeCompetence" type="text" required disabled placeholder="AAAA-MM" />
+              </label>
+              <label>
+                Valor devido
+                <input id="editFeeDueAmount" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Valor pago
+                <input id="editFeePaidAmount" type="number" step="0.01" min="0" required />
+              </label>
+              <label>
+                Status
+                <select id="editFeeStatus" required>
+                  <option value="Pago">Pago</option>
+                  <option value="Parcial">Parcial</option>
+                  <option value="Pendente">Pendente</option>
+                </select>
+              </label>
+              <label>
+                Data do pagamento
+                <input id="editFeePaidDate" type="date" />
+              </label>
+              <div class="form-actions">
+                <button type="submit">Atualizar</button>
+                <button id="editFeeCancelBtn" type="button" class="ghost-btn">Cancelar</button>
+                <button id="editFeeDeleteBtn" type="button" class="danger-btn">Deletar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-relatorios" class="tab-panel" aria-label="Modulo relatorios">
+      <article class="card panel">
+        <div class="panel-header panel-header-actions">
+          <div>
+            <h2>Relatorios e Desempenho</h2>
+            <small id="reportScopeLabel">Participacao, tarefas, financeiro e crescimento de membros</small>
+          </div>
+          <button id="exportReportPdfBtn" type="button" class="ghost-btn">Exportar PDF</button>
+        </div>
+        <p id="reportGeneratedAt" class="report-meta">Atualizacao pendente.</p>
+        <p id="reportExportStatus" class="report-meta" aria-live="polite"></p>
+
+        <div class="report-overview">
+          <div class="report-executive-card">
+            <div class="report-executive-top">
+              <div class="report-overview-score">
+                <p class="report-section-label">Panorama geral</p>
+                <strong id="reportOverallScore">0%</strong>
+                <span>Indice consolidado do momento</span>
+              </div>
+              <span id="reportOverallStatus" class="status-pill status-atencao">Atencao</span>
+            </div>
+            <p id="reportExecutiveSummary" class="report-summary-text">Sem dados consolidados ainda.</p>
+          </div>
+
+          <div id="reportQuickFacts" class="report-facts"></div>
+        </div>
+
+        <div class="report-kpis">
+          <div>
+            <p>Participacao em eventos</p>
+            <strong id="reportParticipationRate">0%</strong>
+          </div>
+          <div>
+            <p>Execucao de tarefas</p>
+            <strong id="reportTaskRate">0%</strong>
+          </div>
+          <div>
+            <p>Saldo financeiro</p>
+            <strong id="reportBalance">R$ 0,00</strong>
+          </div>
+          <div>
+            <p>Jovens ativos</p>
+            <strong id="reportActiveYouths">0</strong>
+          </div>
+        </div>
+
+        <div id="reportDiagnostics" class="report-diagnostics"></div>
+
+        <div class="report-list-grid">
+          <div class="report-list-card">
+            <p class="table-title">Destaques</p>
+            <ul id="reportHighlights" class="timeline"></ul>
+          </div>
+          <div class="report-list-card">
+            <p class="table-title">Acoes recomendadas</p>
+            <ul id="reportRecommendations" class="timeline"></ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="tab-administrativo" class="tab-panel" aria-label="Modulo administrativo">
+      <article class="card panel">
+        <div class="panel-header">
+          <h2>Administrativo de Acesso</h2>
+          <small>Somente Coordenador cria login para novos usuarios</small>
+        </div>
+
+        <div class="subtabs" aria-label="Subabas de administrativo">
+          <button class="subtab-btn active" type="button" data-admin-subtab="acessos">Acessos</button>
+          <button class="subtab-btn" type="button" data-admin-subtab="permissoes">Permissões</button>
+          <button class="subtab-btn" type="button" data-admin-subtab="logs">Logs</button>
+        </div>
+
+        <div id="admin-acessos" class="subtab-panel active">
+          <form id="adminAccountForm" class="user-form event-form">
+            <label>
+              Nome
+              <input id="adminAccountName" type="text" required />
+            </label>
+            <label>
+              Email
+              <input id="adminAccountEmail" type="email" required />
+            </label>
+            <label>
+              Senha inicial
+              <input id="adminAccountPassword" type="password" required minlength="6" />
+            </label>
+            <label>
+              Cargo
+              <select id="adminAccountRole" required></select>
+            </label>
+            <label>
+              Igreja
+              <select id="adminAccountChurch" required></select>
+            </label>
+            <button type="submit">Criar acesso</button>
+          </form>
+        </div>
+
+        <div id="admin-permissoes" class="subtab-panel">
+          <div class="access-config-wrap">
+            <h3>Permissões de acesso por cargo</h3>
+            <label for="permRoleSelect">Cargo:</label>
+            <select id="permRoleSelect" style="margin-bottom:1em;"></select>
+            <form id="permForm" style="margin-bottom:1em;">
+              <div id="permModulesPanel"><p>Selecione um cargo...</p></div>
+              <button id="savePermBtn" type="submit" style="margin-top:1em;">Salvar permissões</button>
+            </form>
+            <p id="permMsg" class="access-config-msg"></p>
+          </div>
+
+          <div class="users-table-wrap">
+            <p class="table-title">Contas cadastradas</p>
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Cargo</th>
+                  <th>Igreja</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="adminAccountsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-logs" class="subtab-panel users-table-wrap">
+          <div class="table-header-inline">
+            <p class="table-title">Logs de erro do sistema</p>
+            <button id="clearAdminLogsButton" type="button" class="secondary-action-btn">Clear</button>
+          </div>
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Igreja</th>
+                <th>Erro</th>
+                <th>Horario</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogsTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Sistema GFQ Regiao 450 - modulo inicial de dashboard</p>
+  </footer>
+
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

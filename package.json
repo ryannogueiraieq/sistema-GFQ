@@ -1,0 +1,20 @@
+{
+  "name": "gfq-regiao-450",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema GFQ Regiao 450 com persistencia em SQLite",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts/prepare-netlify.js",
+    "prepare:netlify": "node scripts/prepare-netlify.js",
+    "start": "node server.js",
+    "dev": "node server.js",
+    "netlify:dev": "netlify dev"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "serverless-http": "^3.2.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}
